@@ -1,18 +1,121 @@
-Gaming<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>AHAJ GAMING WORLD</title>
+<title>AHAJ SOCIAL GAMING WORLD</title>
 <style>
-body{background:#101020;color:white;text-align:center;font-family:Arial;padding:40px 15px}
-h1{color:#00e5ff}
-button{background:#00e5ff;padding:15px 25px;border:0;border-radius:10px;font-size:18px}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#090d20;color:white}
+header{text-align:center;padding:30px 15px;background:linear-gradient(135deg,#151c48,#6425a8)}
+h1{color:#ffd65a;font-size:30px;margin:8px 0}
+header p{color:#eee}
+nav{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;padding:15px;background:#111831}
+button{border:0;border-radius:9px;padding:12px 17px;background:#ffca3a;color:#17142a;font-weight:bold;cursor:pointer}
+nav button{background:#252e53;color:white}
+main{max-width:850px;margin:auto;padding:18px}
+.panel{background:#151d38;padding:20px;border-radius:14px;margin:18px 0}
+h2{color:#ffd65a}
+input{width:100%;padding:13px;margin:7px 0;border:1px solid #53618a;border-radius:8px;background:#0c132b;color:white}
+.game{background:#222d52;padding:15px;border-radius:12px;margin:10px 0}
+.game h3{margin-top:0;color:#ffd65a}
+.hidden{display:none}
+#messages{height:150px;overflow:auto;background:#0c132b;padding:10px;border-radius:8px;margin:10px 0}
+footer{text-align:center;padding:25px;color:#aaa}
+.small{font-size:13px;color:#b8c1df}
 </style>
 </head>
 <body>
-<h1>AHAJ GAMING WORLD</h1>
-<p>Welcome to AHAJ Gaming World!</p>
-<button>Enter Game World</button>
+
+<header>
+<h1>AHAJ</h1>
+<h2> SOCIAL GAMING WORLD </h2>
+<p>Play • Connect • Enjoy</p>
+</header>
+
+<nav>
+<button onclick="show('home')">Home</button>
+<button onclick="show('account')">Register / Login</button>
+<button onclick="show('games')">Games</button>
+<button onclick="show('profile')">My Profile</button>
+<button onclick="show('chat')">Chat Room</button>
+</nav>
+
+<main>
+<section id="home" class="panel">
+<h2>Welcome to AHAJ Gaming World!</h2>
+<p>Your gaming community starts here.</p>
+<button onclick="show('account')">JOIN NOW</button>
+</section>
+
+<section id="account" class="panel hidden">
+<h2>Player Registration / Login</h2>
+<input id="username" placeholder="Enter your player name">
+<input id="password" type="password" placeholder="Create a password">
+<button onclick="register()">Register / Login</button>
+<p id="accountMessage"></p>
+<p class="small">Demo account is saved only in this browser on this device.</p>
+</section>
+
+<section id="games" class="panel hidden">
+<h2>Our Games</h2>
+<div class="game"><h3>🎮 Coming Soon</h3><p>New exciting games are being prepared.</p></div>
+<div class="game"><h3>🏆 Gaming Challenges</h3><p>Get ready for future challenges and competitions.</p></div>
+<div class="game"><h3>🌟 Player Community</h3><p>Meet other players and enjoy the community.</p></div>
+</section>
+
+<section id="profile" class="panel hidden">
+<h2>My Player Profile</h2>
+<p id="profileName">Please register or login first.</p>
+<button onclick="logout()">Logout</button>
+</section>
+
+<section id="chat" class="panel hidden">
+<h2>Community Chat Room</h2>
+<div id="messages">Welcome to AHAJ Chat!</div>
+<input id="chatInput" placeholder="Write a message">
+<button onclick="sendMessage()">Send Message</button>
+<p class="small">Demo chat is visible only in this browser. Online multiplayer chat will need a server.</p>
+</section>
+</main>
+
+<footer>
+<p>© 2026 AHAJ SOCIAL GAMING WORLD</p>
+<p>Created for the AHAJ Community</p>
+</footer>
+
+<script>
+function show(id){
+document.querySelectorAll('main section').forEach(s=>s.classList.add('hidden'));
+document.getElementById(id).classList.remove('hidden');
+}
+function register(){
+let name=document.getElementById('username').value.trim();
+let pass=document.getElementById('password').value;
+if(!name||!pass){document.getElementById('accountMessage').innerText='Please enter your name and password.';return;}
+localStorage.setItem('ahajName',name);
+localStorage.setItem('ahajPass',pass);
+document.getElementById('accountMessage').innerText='Welcome, '+name+'! Your demo account is ready.';
+document.getElementById('profileName').innerText='Player Name: '+name;
+}
+function logout(){
+localStorage.removeItem('ahajName');
+localStorage.removeItem('ahajPass');
+document.getElementById('profileName').innerText='Please register or login first.';
+show('home');
+}
+function sendMessage(){
+let input=document.getElementById('chatInput');
+let name=localStorage.getItem('ahajName');
+if(!name){alert('Please register first.');show('account');return;}
+if(!input.value.trim())return;
+let msg=document.createElement('p');
+msg.textContent=name+': '+input.value;
+document.getElementById('messages').appendChild(msg);
+input.value='';
+}
+let savedName=localStorage.getItem('ahajName');
+if(savedName)document.getElementById('profileName').innerText='Player Name: '+savedName;
+</script>
 </body>
 </html>
